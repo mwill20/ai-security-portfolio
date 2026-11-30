@@ -100,10 +100,11 @@ def template_repos():
 def public_repos():
     out = subprocess.run(
         ["gh", "repo", "list", GH_OWNER, "--visibility", "public",
-         "--limit", "300", "--json", "name"],
+         "--limit", "300", "--json", "name,isArchived"],
         capture_output=True, text=True, check=True,
     )
-    return [r["name"] for r in json.loads(out.stdout)]
+    # Archived repos are superseded by a carded successor; they need no home.
+    return [r["name"] for r in json.loads(out.stdout) if not r["isArchived"]]
 
 
 def check_coverage(rep, projects):

@@ -145,15 +145,6 @@ projects = {
                 ]
             },
             {
-                "title": "CLI-Tuner",
-                "description": "Data and training pipeline behind SecureCLI-Tuner: a security-aware ML workflow for translating natural language into Bash, built on Qwen2.5-Coder-7B-Instruct with zero-tolerance validation.",
-                "tech": ["Python", "Qwen2.5-Coder", "Dataset Engineering"],
-                "icon": "fas fa-code",
-                "links": [
-                    {"label": "View on GitHub", "url": "https://github.com/mwill20/CLI-Tuner", "class": "btn-primary"}
-                ]
-            },
-            {
                 "title": "Governed AI Pipeline",
                 "description": "Portable governance pipeline for Claude Code - custom slash commands, validation hooks, and audit logging - built to demonstrate that an AI-augmented development workflow can be rolled out safely across a small team.",
                 "tech": ["Claude Code", "Governance", "Audit Logging"],
@@ -202,16 +193,6 @@ projects = {
                 "icon": "fas fa-trophy",
                 "links": [
                     {"label": "View on GitHub", "url": "https://github.com/mwill20/MultiAgent_SOC", "class": "btn-primary"}
-                ]
-            },
-            {
-                "title": "Trust Bench Demo",
-                "description": "A LangGraph-based multi-agent workflow that inspects software repositories for security leaks, code quality gaps, and documentation health. Features a collaborative system of specialized agents working together to provide comprehensive repository analysis.",
-                "tech": ["Python", "LangGraph", "Multi-Agent Systems", "Security Analysis"],
-                "icon": "fas fa-laptop-code",
-                "links": [
-                    {"label": "View on GitHub", "url": "https://github.com/mwill20/Trust_Bench", "class": "btn-primary"},
-                    {"label": "Watch Demo", "url": "https://1drv.ms/v/c/2c8c41c39e8a63cb/EQil7I1iewdEuzPdQGBqVOYBHaRg9tBcyogZvmKUXKFLyw?e=8Dl8P5", "class": "btn-secondary"}
                 ]
             },
             {
