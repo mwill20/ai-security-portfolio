@@ -420,15 +420,6 @@ projects = {
                 "links": [
                     {"label": "View on GitHub", "url": "https://github.com/mwill20/AGENTs/tree/main/content-creator-agent-n8n", "class": "btn-primary"}
                 ]
-            },
-            {
-                "title": "ShopUNow Agentic AI Assistant",
-                "description": "Agentic RAG support assistant for a fictional retailer, answering employee (HR, IT) and customer (orders, billing, product) questions from department knowledge bases. A LangGraph router screens every message for prompt injection and personal data first, sends angry or out-of-scope messages to a human callback form, and grades each answer against its sources before sending. Adds per-user memory, a FastAPI service, Phoenix tracing, and a scored live evaluation. Prototype, not deployed; 103 offline tests.",
-                "tech": ["Python", "LangGraph", "Chroma", "Claude", "FastAPI", "Arize Phoenix"],
-                "icon": "fas fa-headset",
-                "links": [
-                    {"label": "View on GitHub", "url": "https://github.com/mwill20/shopunow-agent", "class": "btn-primary"}
-                ]
             }
         ]
     },

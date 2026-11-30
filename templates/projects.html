@@ -332,7 +332,7 @@
 
             <!-- PROJECT 4: SECURECLI-TUNER -->
             <div class="project-card featured"
-                style="background: var(--bg-secondary); border: 1px solid var(--accent-color); padding: 30px; border-radius: 8px; position: relative; overflow: hidden;">
+                style="background: var(--bg-secondary); border: 1px solid var(--accent-color); padding: 30px; border-radius: 8px; margin-bottom: 32px; position: relative; overflow: hidden;">
                 <div
                     style="position: absolute; top: 20px; right: 20px; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 20px; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--accent-color);">
                     SECURITY RESEARCH
@@ -378,6 +378,107 @@
 
                 <div class="project-links">
                     <a href="https://github.com/mwill20/SecureCLI-Tuner" class="btn btn-primary"
+                        style="margin-right: 15px;"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+            </div>
+
+            <!-- PROJECT 5: SHOPUNOW AGENTIC AI ASSISTANT -->
+            <div class="project-card featured"
+                style="background: var(--bg-secondary); border: 1px solid var(--accent-color); padding: 30px; border-radius: 8px; position: relative; overflow: hidden;">
+                <div
+                    style="position: absolute; top: 20px; right: 20px; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 20px; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--accent-color);">
+                    AGENTIC AI PROTOTYPE
+                </div>
+
+                <div class="project-header" style="flex-direction: column; align-items: flex-start;">
+                    <h3 style="font-size: 26px; margin-bottom: 10px;">ShopUNow Agentic AI Assistant</h3>
+                    <p class="project-tagline"
+                        style="font-size: 17px; color: var(--text-secondary); margin-bottom: 22px;">
+                        Guarded agentic RAG support assistant with reflection, per-user memory, and Phoenix observability</p>
+                </div>
+
+                <div class="project-metric"
+                    style="display: flex; align-items: center; margin-bottom: 24px; background: rgba(10, 25, 47, 0.5); padding: 18px; border-radius: 8px;">
+                    <span class="metric-number"
+                        style="font-size: 42px; font-weight: 700; color: var(--accent-color); margin-right: 18px;">103</span>
+                    <span class="metric-label" style="font-size: 16px; color: var(--text-primary);">offline unit and API tests, plus a 25-query eval scored offline and live on Claude Haiku</span>
+                </div>
+
+                <div class="project-details"
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 24px;">
+                    <div class="detail-section">
+                        <h4 style="color: var(--accent-color); margin-bottom: 15px;">The Challenge</h4>
+                        <p style="color: var(--text-secondary);">
+                            One assistant has to serve internal employees (HR, IT Helpdesk) and external
+                            customers (Orders and Returns, Billing, Product Support) for a fictional retailer,
+                            and hand angry or off-topic messages to a human, without leaking personal data
+                            or following instructions hidden in a message.
+                        </p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 style="color: var(--accent-color); margin-bottom: 15px;">The Solution</h4>
+                        <p style="color: var(--text-secondary);">
+                            A LangGraph state machine: a guardrail redacts PII and secrets and screens for
+                            prompt injection, a classifier picks sentiment and department, five
+                            department-filtered RAG nodes answer from Chroma with citations, and a reflection
+                            node grades each answer against its sources, retrying once before escalating.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="detail-section" style="margin-bottom: 24px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                        <div>
+                            <h4 style="color: var(--accent-color); margin-bottom: 15px;">Security by Design</h4>
+                            <p style="color: var(--text-secondary);">
+                                User text is treated as data in every prompt. Session memory holds only redacted
+                                text, blocked messages are never stored, and follow-ups rewritten from memory are
+                                screened again. Traces are redacted at the source and scrubbed again on export,
+                                and a test checks no planted PII or secret reaches a span.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-color); margin-bottom: 15px;">What Ships</h4>
+                            <ul style="color: var(--text-secondary); list-style: none;">
+                                <li style="margin-bottom: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color); margin-right: 10px;"></i> Runs with no API key in offline mode; switches to Claude when a key is set</li>
+                                <li style="margin-bottom: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color); margin-right: 10px;"></i> Per-user, bounded conversation memory with isolation tests</li>
+                                <li style="margin-bottom: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color); margin-right: 10px;"></i> FastAPI service and web page with a human callback form</li>
+                                <li style="margin-bottom: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color); margin-right: 10px;"></i> Phoenix traces, datasets, experiments, and an AIOps latency and cost report</li>
+                                <li style="margin-bottom: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color); margin-right: 10px;"></i> Lesson curriculum that teaches the codebase</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-box"
+                    style="background: rgba(100, 255, 218, 0.05); padding: 15px; border-left: 3px solid var(--accent-color); border-radius: 4px; margin-bottom: 24px; color: var(--text-secondary);">
+                    <strong style="color: var(--accent-color);">Note:</strong> Prototype, not deployed. The eval set and
+                    the offline rules share an author, so its scores are a regression check, not a benchmark.
+                </div>
+
+                <div class="tech-stack" style="margin-bottom: 24px;">
+                    <span class="tech-tag"
+                        style="display: inline-block; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 4px; border: 1px solid var(--accent-color); margin-right: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 13px;">Python</span>
+                    <span class="tech-tag"
+                        style="display: inline-block; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 4px; border: 1px solid var(--accent-color); margin-right: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 13px;">LangGraph</span>
+                    <span class="tech-tag"
+                        style="display: inline-block; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 4px; border: 1px solid var(--accent-color); margin-right: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 13px;">Chroma</span>
+                    <span class="tech-tag"
+                        style="display: inline-block; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 4px; border: 1px solid var(--accent-color); margin-right: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 13px;">Claude</span>
+                    <span class="tech-tag"
+                        style="display: inline-block; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 4px; border: 1px solid var(--accent-color); margin-right: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 13px;">FastAPI</span>
+                    <span class="tech-tag"
+                        style="display: inline-block; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); padding: 5px 15px; border-radius: 4px; border: 1px solid var(--accent-color); margin-right: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 13px;">Arize Phoenix</span>
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/mwill20/shopunow-agent" class="btn btn-primary"
                         style="margin-right: 15px;"><i class="fab fa-github"></i> View on GitHub</a>
                 </div>
             </div>
@@ -456,7 +557,7 @@
                 const filter = btn.dataset.filter;
 
                 // Show/Hide Featured Section
-                // Featured section contains ThreatPrism, RER Kit, AI DevSecOps, and SecureCLI-Tuner.
+                // Featured section contains ThreatPrism, RER Kit, AI DevSecOps, SecureCLI-Tuner, and ShopUNow.
                 // Show featured on 'all' or 'security' filter.
                 if (filter === 'all' || filter === 'security') {
                     if (featuredSection) featuredSection.style.display = 'block';
